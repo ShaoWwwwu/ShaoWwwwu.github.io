@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人自我介紹</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 控制欄 -->
+    <div class="controls">
+        <button class="lang-btn" id="langBtn" aria-label="切換語言">EN</button>
+        <button class="theme-btn" id="themeBtn" aria-label="切換主題">🌙</button>
+    </div>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 頭部背景 -->
+        <div class="header-bg"></div>
+
+        <!-- 個人卡片 -->
+        <div class="card">
+            <!-- 頭像 -->
+            <div class="avatar-container">
+                <div class="avatar">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="35" r="20" fill="currentColor"/>
+                        <path d="M 30 70 Q 30 55 50 55 Q 70 55 70 70 Q 70 85 50 85 Q 30 85 30 70" fill="currentColor"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- 基本信息 -->
+            <div class="basic-info">
+                <h1 id="name">吳劭</h1>
+                <p class="title" id="title">學生</p>
+                <p class="tagline" id="tagline">認真對待生活 · 勇敢逐夢</p>
+            </div>
+
+            <!-- 自我介紹 -->
+            <section class="section">
+                <h2 id="aboutTitle">關於我</h2>
+                <div class="about-content">
+                    <p id="aboutText">
+                        我是一個十分全能的學生，籃球、羽球、排球都略懂略懂；我也很喜歡樂器，期許參加熱音社。在高中時期，我以繁星推薦的方式成功入學，並因表現優異被選為優良學生。我曾擔任班長一職，這段經驗讓我學會領導和責任。我相信認真對待每一件事，勇敢為自己的夢想而努力。
+                    </p>
+                </div>
+            </section>
+
+            <!-- 成就與榮譽 -->
+            <section class="section">
+                <h2 id="achievementsTitle">成就與榮譽</h2>
+                <div class="achievements">
+                    <div class="achievement-item">
+                        <span class="achievement-icon">🎓</span>
+                        <div>
+                            <h3 id="achievement1">繁星推薦入學</h3>
+                            <p id="achievement1Desc">以優異成績通過繁星推薦計畫進入臺北醫學大學</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <span class="achievement-icon">⭐</span>
+                        <div>
+                            <h3 id="achievement2">優良學生</h3>
+                            <p id="achievement2Desc">因品行與學業表現優異而獲得優良學生認可</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <span class="achievement-icon">👥</span>
+                        <div>
+                            <h3 id="achievement3">班長</h3>
+                            <p id="achievement3Desc">曾擔任班長，帶領班級參與各項活動與建設</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <span class="achievement-icon">🎯</span>
+                        <div>
+                            <h3 id="achievement4">臺北醫學大學</h3>
+                            <p id="achievement4Desc">現為臺北醫學大學學生，致力於醫學專業學習</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 核心品質 -->
+            <section class="section">
+                <h2 id="qualitiesTitle">核心品質</h2>
+                <div class="qualities">
+                    <div class="quality-item">
+                        <h3 id="quality1">認真</h3>
+                        <p id="quality1Desc">認真對待每一項挑戰和機會</p>
+                    </div>
+                    <div class="quality-item">
+                        <h3 id="quality2">勇敢</h3>
+                        <p id="quality2Desc">勇敢追求夢想，不畏困難</p>
+                    </div>
+                    <div class="quality-item">
+                        <h3 id="quality3">責任</h3>
+                        <p id="quality3Desc">擔負承諾，做到最好</p>
+                    </div>
+                    <div class="quality-item">
+                        <h3 id="quality4">進步</h3>
+                        <p id="quality4Desc">持續學習與自我提升</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 聯絡方式 -->
+            <section class="section">
+                <h2 id="contactTitle">聯絡方式</h2>
+                <div class="contact-info">
+                    <a href="mailto:your.email@example.com" class="contact-item" id="contactEmail">
+                        <span class="contact-icon">✉️</span>
+                        <span id="emailText">your.email@example.com</span>
+                    </a>
+                    <a href="tel:+886900000000" class="contact-item" id="contactPhone">
+                        <span class="contact-icon">📱</span>
+                        <span id="phoneText">+886 900 000 000</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 底部 -->
+            <footer class="footer">
+                <p id="footerText">© 2024 版權所有 · 感謝您的瀏覽</p>
+            </footer>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,566 @@
+/* ============================================
+   CSS 變數與主題設置
+   ============================================ */
+
+:root {
+    /* 亮色主題顏色 */
+    --bg-color: #ffffff;
+    --text-color: #1a1a1a;
+    --secondary-text: #666666;
+    --border-color: #e0e0e0;
+    --accent-color: #2563eb;
+    --accent-hover: #1d4ed8;
+    --card-shadow: rgba(0, 0, 0, 0.1);
+    --header-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --achievement-bg: #f0f4ff;
+
+    /* 尺寸與間距 */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    --border-radius: 12px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 深色主題 */
+[data-theme="dark"] {
+    --bg-color: #1a1a1a;
+    --text-color: #ffffff;
+    --secondary-text: #b0b0b0;
+    --border-color: #333333;
+    --accent-color: #60a5fa;
+    --accent-hover: #93c5fd;
+    --card-shadow: rgba(0, 0, 0, 0.3);
+    --header-bg: linear-gradient(135deg, #4c3d5f 0%, #542d6a 100%);
+    --achievement-bg: #2d2d3d;
+}
+
+/* ============================================
+   全局樣式
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: var(--transition);
+    overflow-x: hidden;
+}
+
+/* ============================================
+   控制欄
+   ============================================ */
+
+.controls {
+    position: fixed;
+    top: var(--spacing-lg);
+    right: var(--spacing-lg);
+    display: flex;
+    gap: var(--spacing-sm);
+    z-index: 1000;
+}
+
+.lang-btn,
+.theme-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-color);
+    background-color: var(--bg-color);
+    color: var(--accent-color);
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: 600;
+    transition: var(--transition);
+    box-shadow: 0 2px 8px var(--card-shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lang-btn:hover,
+.theme-btn:hover {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--card-shadow);
+}
+
+.lang-btn:active,
+.theme-btn:active {
+    transform: translateY(0);
+}
+
+/* ============================================
+   容器與卡片
+   ============================================ */
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--spacing-md);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.header-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 300px;
+    background: var(--header-bg);
+    z-index: -1;
+}
+
+.card {
+    background-color: var(--bg-color);
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 40px var(--card-shadow);
+    padding: var(--spacing-xl);
+    margin-top: var(--spacing-lg);
+    overflow: hidden;
+    animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   頭像與基本信息
+   ============================================ */
+
+.avatar-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 3rem;
+    box-shadow: 0 8px 20px var(--card-shadow);
+    animation: float 3s ease-in-out infinite;
+}
+
+.avatar svg {
+    width: 80%;
+    height: 80%;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.basic-info {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: var(--spacing-lg);
+}
+
+.basic-info h1 {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-sm);
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.basic-info .title {
+    font-size: 1.2rem;
+    color: var(--secondary-text);
+    margin-bottom: var(--spacing-sm);
+}
+
+.basic-info .tagline {
+    font-size: 1rem;
+    color: var(--accent-color);
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+/* ============================================
+   區段樣式
+   ============================================ */
+
+.section {
+    margin: var(--spacing-lg) 0;
+}
+
+.section h2 {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-color);
+    position: relative;
+    padding-left: var(--spacing-md);
+}
+
+.section h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 1.5rem;
+    background-color: var(--accent-color);
+    border-radius: 2px;
+}
+
+/* 關於我 */
+.about-content {
+    background-color: var(--achievement-bg);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--accent-color);
+    transition: var(--transition);
+}
+
+.about-content:hover {
+    box-shadow: 0 4px 12px var(--card-shadow);
+    transform: translateX(4px);
+}
+
+.about-content p {
+    color: var(--text-color);
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+/* ============================================
+   成就與榮譽
+   ============================================ */
+
+.achievements {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.achievement-item {
+    display: flex;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background-color: var(--achievement-bg);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.achievement-item:nth-child(1) { animation-delay: 0.1s; }
+.achievement-item:nth-child(2) { animation-delay: 0.2s; }
+.achievement-item:nth-child(3) { animation-delay: 0.3s; }
+.achievement-item:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.achievement-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px var(--card-shadow);
+    border-color: var(--accent-color);
+}
+
+.achievement-icon {
+    font-size: 2.5rem;
+    min-width: 60px;
+    text-align: center;
+    animation: spin 3s linear infinite;
+}
+
+.achievement-item:hover .achievement-icon {
+    animation: spin 0.6s linear;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.achievement-item h3 {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    margin-bottom: var(--spacing-xs);
+}
+
+.achievement-item p {
+    color: var(--secondary-text);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ============================================
+   核心品質
+   ============================================ */
+
+.qualities {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.quality-item {
+    padding: var(--spacing-md);
+    background: linear-gradient(135deg, var(--achievement-bg), var(--border-color));
+    border-radius: var(--border-radius);
+    text-align: center;
+    transition: var(--transition);
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+}
+
+.quality-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px var(--card-shadow);
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+    color: white;
+}
+
+.quality-item h3 {
+    font-size: 1.3rem;
+    margin-bottom: var(--spacing-xs);
+    color: var(--text-color);
+    transition: var(--transition);
+}
+
+.quality-item:hover h3 {
+    color: white;
+}
+
+.quality-item p {
+    color: var(--secondary-text);
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.quality-item:hover p {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* ============================================
+   聯絡方式
+   ============================================ */
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background-color: var(--achievement-bg);
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.contact-item:hover {
+    background-color: var(--accent-color);
+    color: white;
+    transform: translateX(8px);
+    box-shadow: 0 8px 20px var(--card-shadow);
+}
+
+.contact-icon {
+    font-size: 1.5rem;
+    min-width: 40px;
+    text-align: center;
+}
+
+.contact-item span:last-child {
+    font-weight: 500;
+}
+
+/* ============================================
+   底部
+   ============================================ */
+
+.footer {
+    text-align: center;
+    padding: var(--spacing-lg) 0 0 0;
+    margin-top: var(--spacing-lg);
+    border-top: 1px solid var(--border-color);
+    color: var(--secondary-text);
+    font-size: 0.9rem;
+}
+
+/* ============================================
+   響應式設計
+   ============================================ */
+
+@media (max-width: 768px) {
+    .controls {
+        top: var(--spacing-md);
+        right: var(--spacing-md);
+    }
+
+    .container {
+        padding: var(--spacing-sm);
+    }
+
+    .card {
+        padding: var(--spacing-lg);
+        margin-top: var(--spacing-md);
+    }
+
+    .basic-info h1 {
+        font-size: 2rem;
+    }
+
+    .basic-info .title {
+        font-size: 1rem;
+    }
+
+    .section h2 {
+        font-size: 1.3rem;
+    }
+
+    .achievements {
+        grid-template-columns: 1fr;
+    }
+
+    .qualities {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .achievement-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .achievement-icon {
+        min-width: auto;
+    }
+
+    .contact-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .contact-icon {
+        min-width: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --spacing-lg: 1.5rem;
+        --spacing-md: 1rem;
+    }
+
+    .lang-btn,
+    .theme-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+
+    .basic-info h1 {
+        font-size: 1.5rem;
+    }
+
+    .basic-info .title {
+        font-size: 0.95rem;
+    }
+
+    .basic-info .tagline {
+        font-size: 0.9rem;
+    }
+
+    .card {
+        padding: var(--spacing-md);
+    }
+
+    .section h2 {
+        font-size: 1.2rem;
+        padding-left: 0;
+    }
+
+    .section h2::before {
+        display: none;
+    }
+
+    .qualities {
+        grid-template-columns: 1fr;
+    }
+
+    .achievement-item,
+    .quality-item,
+    .contact-item {
+        padding: var(--spacing-sm);
+    }
+
+    .achievement-icon {
+        font-size: 2rem;
+    }
+}
+
+/* ============================================
+   無障礙設計
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    body {
+        color-scheme: dark;
+    }
+}
